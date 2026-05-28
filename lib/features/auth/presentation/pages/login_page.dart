@@ -5,14 +5,15 @@ import 'package:blog_app/features/auth/presentation/widgets/auth_title.dart';
 import 'package:blog_app/features/auth/presentation/pages/signup_page.dart'; // Ensure this is the correct path to SignUpPage
 import 'package:flutter/material.dart';
 
-class SignInPage extends StatefulWidget {
-  const SignInPage({super.key});
+class LoginPage extends StatefulWidget {
+  static route() => MaterialPageRoute(builder: (context) => const SignUpPage());
+  const LoginPage({super.key});
 
   @override
-  State<SignInPage> createState() => _SignInPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _SignInPageState extends State<SignInPage> {
+class _LoginPageState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -48,9 +49,7 @@ class _SignInPageState extends State<SignInPage> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const SignUpPage(),
-                    )
+                    SignUpPage.route()
                   );
                 },
                 child: Text.rich(
