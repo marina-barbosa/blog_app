@@ -2,6 +2,7 @@ import 'package:blog_app/core/theme/app_pallete.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_field.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_gradient_button.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_title.dart';
+import 'package:blog_app/features/auth/presentation/pages/signup_page.dart'; // Ensure this is the correct path to SignUpPage
 import 'package:flutter/material.dart';
 
 class SignInPage extends StatefulWidget {
@@ -43,16 +44,26 @@ class _SignInPageState extends State<SignInPage> {
               SizedBox(height: 20),
               AuthGradientButton(text: "Entrar"),
               SizedBox(height: 30),
-              Text.rich(
-                TextSpan(
-                  text: 'Não tem uma conta? ',
-                  style: Theme.of(context).textTheme.titleMedium,
-                  children: [
-                    TextSpan(
-                      text: 'Cadastre-se.',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppPallete.gradient2),
-                    ),
-                  ],
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SignUpPage(),
+                    )
+                  );
+                },
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Não tem uma conta? ',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    children: [
+                      TextSpan(
+                        text: 'Cadastre-se.',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppPallete.gradient2),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

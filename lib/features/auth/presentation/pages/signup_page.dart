@@ -1,4 +1,5 @@
 import 'package:blog_app/core/theme/app_pallete.dart';
+import 'package:blog_app/features/auth/presentation/pages/signin_page.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_field.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_gradient_button.dart';
 import 'package:blog_app/features/auth/presentation/widgets/auth_title.dart';
@@ -39,24 +40,37 @@ class _SignUpPageState extends State<SignUpPage> {
             children: [
               AuthTitle(title: 'Cadastre-se'),
               SizedBox(height: 30),
-              AuthField(hintText: 'Nome', controller: nameController,),
+              AuthField(hintText: 'Nome', controller: nameController),
               SizedBox(height: 15),
-              AuthField(hintText: 'Email', controller: emailController,),
+              AuthField(hintText: 'Email', controller: emailController),
               SizedBox(height: 15),
-              AuthField(hintText: 'Senha', controller: passwordController, isObscureText: true,),
+              AuthField(
+                hintText: 'Senha',
+                controller: passwordController,
+                isObscureText: true,
+              ),
               SizedBox(height: 20),
               AuthGradientButton(text: "Cadastrar"),
               SizedBox(height: 30),
-              Text.rich(
-                TextSpan(
-                  text: 'Já tem uma conta? ',
-                  style: Theme.of(context).textTheme.titleMedium,
-                  children: [
-                    TextSpan(
-                      text: 'Faça login',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppPallete.gradient2),
-                    ),
-                  ],
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SignInPage()),
+                  );
+                },
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Já tem uma conta? ',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    children: [
+                      TextSpan(
+                        text: 'Faça login',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(color: AppPallete.gradient2),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
