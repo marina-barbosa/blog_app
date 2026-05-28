@@ -11,6 +11,6 @@ class AuthTitle extends StatefulWidget {
 class _AuthTitleState extends State<AuthTitle> {
   @override
   Widget build(BuildContext context) {
-    return Text(widget.title, style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold));
+    return Text(widget.title, style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold));
   }
 }

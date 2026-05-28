@@ -17,6 +17,15 @@ class _SignUpPageState extends State<SignUpPage> {
   final passwordController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,13 +37,13 @@ class _SignUpPageState extends State<SignUpPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             // crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AuthTitle(title: 'Criar Conta'),
+              AuthTitle(title: 'Cadastre-se'),
               SizedBox(height: 30),
-              AuthField(hintText: 'Nome'),
+              AuthField(hintText: 'Nome', controller: nameController,),
               SizedBox(height: 15),
-              AuthField(hintText: 'Email'),
+              AuthField(hintText: 'Email', controller: emailController,),
               SizedBox(height: 15),
-              AuthField(hintText: 'Senha'),
+              AuthField(hintText: 'Senha', controller: passwordController, isObscureText: true,),
               SizedBox(height: 20),
               AuthGradientButton(text: "Cadastrar"),
               SizedBox(height: 30),
