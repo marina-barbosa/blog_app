@@ -6,7 +6,7 @@ import 'package:blog_app/features/auth/presentation/pages/signup_page.dart'; // 
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
-  static route() => MaterialPageRoute(builder: (context) => const SignUpPage());
+  static MaterialPageRoute<dynamic> route() => MaterialPageRoute(builder: (context) => const LoginPage());
   const LoginPage({super.key});
 
   @override
